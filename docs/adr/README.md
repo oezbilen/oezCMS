@@ -52,3 +52,4 @@ New records start from [the template](template.md).
 | 0017 | [Accept media types by content from an allow-list](0017-accept-media-types-by-content-from-an-allow-list.md) | Proposed |
 | 0018 | [Keep media texts per locale](0018-keep-media-texts-per-locale.md) | Proposed |
 | 0019 | [Wire modules in the entry point](0019-wire-modules-in-the-entry-point.md) | Proposed |
+| 0020 | [Credit media entries against a central list of licenses](0020-credit-media-entries-against-a-central-list-of-licenses.md) | Proposed |
