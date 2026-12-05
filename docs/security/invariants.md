@@ -128,6 +128,7 @@ it, so the trigger is the second line rather than the only one.
 | SEC-61 | Media refuses a storage path that resolves to `public/` or below it, after symbolic links are resolved. | Media, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
 | SEC-62 | A file is stored only if the type detected from its content is an active entry of `media_types` and its size is within that type's limit. Neither the file name nor a declared type is consulted. | Media library; the schema half by `MediaSchemaIntegrationTest::testRejectsAFileOfAnInactiveType`, `…testRejectsAFileAboveTheSizeLimitOfItsType`, [ADR 0017](../adr/0017-accept-media-types-by-content-from-an-allow-list.md) |
 | SEC-63 | Stored bytes never change: an existing file is never written again, and a `media_files` row refuses every change. | Media file store; the schema half by `MediaSchemaIntegrationTest::testRefusesChangingAStoredFile`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
+| SEC-64 | A URL stored with a media entry's credits or with a media license uses the `http` or `https` scheme; the database refuses any other. | Media credits schema, [ADR 0020](../adr/0020-credit-media-entries-against-a-central-list-of-licenses.md) |
 
 **SEC-62** names a format; it does not make a file harmless. A file that is valid in two
 formats passes, which is why delivery in phase 6 sends the stored type with
