@@ -37,15 +37,16 @@ Done:
 ## Phase 2 — Media (next)
 
 Schema for media and files, storage outside the document root, metadata, credits against
-a central list of licenses, console commands. Covers the storage half of SEC-24, and SEC-60
-to SEC-64.
+a central list of licenses, descriptive names for media URLs, console commands. Covers the
+storage half of SEC-24, and SEC-60 to SEC-64.
 
 Decided in ADR [0016](../adr/0016-store-media-files-under-their-content-hash.md) (files
 under their content hash), [0017](../adr/0017-accept-media-types-by-content-from-an-allow-list.md)
 (types by content from an allow-list), [0018](../adr/0018-keep-media-texts-per-locale.md)
 (texts per locale), [0019](../adr/0019-wire-modules-in-the-entry-point.md) (modules wired
-in the entry point) and [0020](../adr/0020-credit-media-entries-against-a-central-list-of-licenses.md)
-(credits and licenses), all proposed until the code exists.
+in the entry point), [0020](../adr/0020-credit-media-entries-against-a-central-list-of-licenses.md)
+(credits and licenses) and [0021](../adr/0021-address-media-by-public-id-and-a-descriptive-name.md)
+(media URLs), all proposed until the code exists.
 
 Left out on purpose: thumbnails and other variants, folders, physical removal of files and
 SVG.
@@ -74,7 +75,9 @@ The HTTP layer and the authentication built on it, together:
 
 * Front controller, PSR-7/17 messages, PSR-15 middleware, routing, error pages, security
   headers, templating — SEC-20 to SEC-23
-* Media delivery through the application — the delivery half of SEC-24
+* Media delivery through the application under public id and descriptive name
+  ([ADR 0021](../adr/0021-address-media-by-public-id-and-a-descriptive-name.md)) — the
+  delivery half of SEC-24
 * Password hashing with pinned parameters and rehashing — SEC-10, SEC-11
 * Password history, attempt limiting, reset, remember-me — SEC-12, SEC-14
 * Sessions and devices, expiry through a scheduled database event — SEC-13

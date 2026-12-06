@@ -20,8 +20,10 @@ which only PHP has.
 ## Decision
 
 The accepted types are rows of `media_types`, seeded by a migration. Each row names a MIME
-type as an identifier, a maximum size in bytes and whether it is active. The first set is
-`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/avif` and `application/pdf`.
+type as an identifier, the file extension the type is delivered with
+([0021](0021-address-media-by-public-id-and-a-descriptive-name.md)), a maximum size in bytes
+and whether it is active. The first set is `image/jpeg`, `image/png`, `image/webp`,
+`image/gif`, `image/avif` and `application/pdf`.
 
 The type of an import is detected from its content with `finfo`. The file name and any
 declared type are not consulted. The work is split between PHP and the database:
