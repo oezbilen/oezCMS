@@ -26,6 +26,8 @@ Ids are numbered with gaps so a group can grow without renumbering the rest.
 | SEC-09 | The integration tests drop objects only in databases named as test databases (lower case, ending in `_test` or `_test_log`) that `DB_NAME` and `DB_MIGRATION_LOG_DATABASE` do not name, and the wipe runs only on a connection that has that test database selected. | `TestDatabaseGuardTest`, `SchemaDeploymentTestCase::wipeDatabase`, [environment.md](../development/environment.md#tests) |
 | SEC-50 | Every routine and view in the schema runs with its caller's rights (`SQL SECURITY INVOKER`), never with those of the account that created it. | `SqlSecurityIntegrationTest`, [ADR 0014](../adr/0014-run-routines-and-views-with-the-callers-rights.md) |
 | SEC-51 | Every push, every pull request and a daily run audit `composer.lock`, and a locked version with a known security advisory fails that check. | `composer deps:audit` in `.github/workflows/dependency-audit.yml` |
+| SEC-60 | A stored file's path is built from the SHA-256 of its content and nothing else; the database refuses a hash of any other shape. | `FileStoreTest::testCommitStoresTheFileUnderItsHash`, `…testPathOfRefusesAnythingButAHashInLowerCaseHex`, `MediaSchemaIntegrationTest::testRejectsAnUpperCaseHash`, `…testRejectsAHashOfTheWrongLength`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
+| SEC-63 | Stored bytes never change: an existing file is never written again, and a `media_files` row refuses every change. | `FileStoreTest::testNeverWritesAnExistingPathAgain`, `…testCommittingTheSameBytesAgainKeepsTheStoredFile`, `MediaSchemaIntegrationTest::testRefusesChangingAStoredFile`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
 
 **SEC-01** used to say that an exception message never contains a parameter value. That
 was not true: after a failed query the message ends with the server's error text, and
@@ -124,10 +126,8 @@ it, so the trigger is the second line rather than the only one.
 
 | Id | Invariant | Waiting on |
 |---|---|---|
-| SEC-60 | A stored file's path is built from the SHA-256 of its content and nothing else; the database refuses a hash of any other shape. | Media file store; the schema half by `MediaSchemaIntegrationTest::testRejectsAnUpperCaseHash`, `…testRejectsAHashOfTheWrongLength`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
-| SEC-61 | Media refuses a storage path that resolves to `public/` or below it, after symbolic links are resolved. | Media, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
+| SEC-61 | Media refuses a storage path that resolves to `public/` or below it, after symbolic links are resolved. | The media module's wiring, which passes `public/` as the document root; the check itself by `StorageRootTest`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
 | SEC-62 | A file is stored only if the type detected from its content is an active entry of `media_types` and its size is within that type's limit. Neither the file name nor a declared type is consulted. | Media library; the schema half by `MediaSchemaIntegrationTest::testRejectsAFileOfAnInactiveType`, `…testRejectsAFileAboveTheSizeLimitOfItsType`, [ADR 0017](../adr/0017-accept-media-types-by-content-from-an-allow-list.md) |
-| SEC-63 | Stored bytes never change: an existing file is never written again, and a `media_files` row refuses every change. | Media file store; the schema half by `MediaSchemaIntegrationTest::testRefusesChangingAStoredFile`, [ADR 0016](../adr/0016-store-media-files-under-their-content-hash.md) |
 | SEC-64 | A URL stored with a media entry's credits or with a media license uses the `http` or `https` scheme; the database refuses any other. | Media credits schema, [ADR 0020](../adr/0020-credit-media-entries-against-a-central-list-of-licenses.md) |
 
 **SEC-62** names a format; it does not make a file harmless. A file that is valid in two

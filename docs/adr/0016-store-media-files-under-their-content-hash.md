@@ -34,16 +34,20 @@ accepts one from outside. `media_files.sha256` holds it as an ASCII binary colum
 
 Writing follows three rules:
 
-* The bytes go to a temporary file below the storage root and are renamed into place, so a
-  path either holds a complete file or nothing. Root and target are on the same
-  filesystem, so the rename is atomic.
+* The bytes go to a temporary file below the storage root, are hashed and measured there
+  and are renamed into place, so a path either holds a complete file or nothing. Root and
+  target are on the same filesystem, so the rename is atomic. The type is detected from
+  the same copy, so everything recorded about a file describes the bytes that are stored,
+  and a refused file is removed before it has a path of its own.
 * A path that exists is never written again. Its name is its content, so a second import
   of the same bytes reuses it.
 * The file is written before its row. If the row fails, an orphaned file is left, which a
   check can find and remove. The other order would leave a row pointing at nothing.
 
-`MEDIA_STORAGE_PATH` is required for media, must be absolute and is refused if it resolves
-to `public/` or below it, after symbolic links are resolved.
+`MEDIA_STORAGE_PATH` is required for media and must be the absolute path of an existing
+directory, which the application does not create. It is refused if it resolves to
+`public/` or below it, after symbolic links are resolved. Stored files are readable by
+owner and group only (`0640`), and the directories below the root are created as `0750`.
 
 ## Alternatives considered
 
