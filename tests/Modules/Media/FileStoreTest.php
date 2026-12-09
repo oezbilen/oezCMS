@@ -40,7 +40,10 @@ final class FileStoreTest extends TestCase
         $this->storagePath = $this->basePath . '/storage';
         self::assertTrue(mkdir($this->storagePath, 0700));
 
-        $this->store = new FileStore(StorageRoot::resolve($this->storagePath, $this->basePath . '/public'));
+        $applicationRoot = $this->basePath . '/application';
+        self::assertTrue(mkdir($applicationRoot, 0700));
+
+        $this->store = new FileStore(StorageRoot::resolve($this->storagePath, $applicationRoot));
     }
 
     protected function tearDown(): void
