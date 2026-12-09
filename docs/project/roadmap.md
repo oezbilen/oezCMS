@@ -38,7 +38,7 @@ Done:
 
 Schema for media and files, storage outside the document root, metadata, credits against
 a central list of licenses, descriptive names for media URLs, console commands. Covers the
-storage half of SEC-24, and SEC-60 to SEC-64.
+storage half of SEC-24, and SEC-60 to SEC-65.
 
 Decided in ADR [0016](../adr/0016-store-media-files-under-their-content-hash.md) (files
 under their content hash), [0017](../adr/0017-accept-media-types-by-content-from-an-allow-list.md)
