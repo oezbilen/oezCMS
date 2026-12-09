@@ -45,9 +45,16 @@ Writing follows three rules:
   check can find and remove. The other order would leave a row pointing at nothing.
 
 `MEDIA_STORAGE_PATH` is required for media and must be the absolute path of an existing
-directory, which the application does not create. It is refused if it resolves to
-`public/` or below it, after symbolic links are resolved. Stored files are readable by
-owner and group only (`0640`), and the directories below the root are created as `0750`.
+directory, which the application does not create. Its symbolic links are resolved once,
+and the checks and every later access use the result. The root is refused:
+
+* if it is the application directory, lies below it, `public/` included, or contains it
+  (SEC-61),
+* if every user can write to it, or to a directory above it that lacks the sticky bit
+  (SEC-65).
+
+Stored files are readable by owner and group only (`0640`), and the directories below the
+root are created as `0750`.
 
 ## Alternatives considered
 
@@ -64,6 +71,11 @@ owner and group only (`0640`), and the directories below the root are created as
   ([0017](0017-accept-media-types-by-content-from-an-allow-list.md)), not part of the name.
 * **A flat directory.** It holds every file in one listing. Two levels give 65 536
   directories, enough that none grows large.
+* **Requiring a writable root.** `media:verify` and delivery only read, and a read-only
+  root serves them well. A write that fails reports its own error, and a check made in
+  advance could not replace that, since permissions can change in between.
+* **Refusing only `public/`.** It keeps files from being served, but a deployment that
+  replaces or cleans the application directory would still take them along.
 
 ## Consequences
 
@@ -76,3 +88,12 @@ owner and group only (`0640`), and the directories below the root are created as
 * The original file name survives only as display text on the media entry.
 * Anyone who holds the same bytes can compute a file's name, so names stay internal like
   any other path. What leaves the system is the entry's `public_id`.
+* Every access walks the path again, and PHP cannot open a path without following
+  symbolic links. Whoever can write to the root, or rename an entry above it, could send
+  writes elsewhere. The permission check refuses the cases every user could exploit.
+  Beyond that, write access to the root and to every directory above it is trusted, like
+  write access to `.env`.
+* The application cannot know every directory a web server serves. Another site on the
+  same host may still serve a root outside the application directory, which only the
+  deployment can rule out. A stored file has no extension, so even then a server has no
+  reason to interpret it.
