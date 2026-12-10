@@ -891,7 +891,7 @@ final class MediaSchemaIntegrationTest extends SchemaDeploymentTestCase
         yield 'unknown' => ['aiGenerated'];
         yield 'retired' => ['digitalArt'];
         yield 'other case' => ['DigitalCapture'];
-        yield 'full URI' => ['http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture'];
+        yield 'QCode' => ['digsrctype:digitalCapture'];
     }
 
     #[DataProvider('invalidDigitalSourceTypeProvider')]
