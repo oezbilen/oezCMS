@@ -108,6 +108,7 @@ unconditional, and restoring means clearing `deleted_at`, not inserting again.
 | A row that describes something immutable | `BEFORE UPDATE` trigger that refuses every update, no `updated_at` | `media_files` |
 | Exactly one row, such as a setting | primary key pinned by a check, `NOT NULL` columns, deletion refused by a trigger | `locale_settings` |
 | A reference only to a row in a given state | foreign key to a unique key that includes the state column, pinned by a check on the referencing side | `fk_locale_settings_active_default_locale` |
+| A rule on a row that depends on the state of a row it references | copy of the state set by `BEFORE` triggers whatever the caller supplies, a check on the copy, and a foreign key to a unique key that includes the state column, so the state cannot change while referenced | `chk_media_attribution`, `fk_media_license_attribution` |
 | A bound on a read | cap and degrade, never signal | `fn_i18n_max_depth()` |
 
 A check validates the resulting row; it never sees the transition that produced it, and it
@@ -119,4 +120,7 @@ Limits to keep in mind:
 * Triggers fire neither for `TRUNCATE` nor for rows removed by a cascading parent. The
   privilege split in [database-privileges.md](../deployment/database-privileges.md) is
   what closes those paths.
+* A foreign key with a `NULL` column checks nothing. Where the state column of a composite
+  key can be `NULL`, a second foreign key on the id alone refuses an unknown row
+  (`fk_media_license`).
 * A read path never raises: a misconfiguration should degrade a page, not break it.
